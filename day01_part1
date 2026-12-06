@@ -1,0 +1,17 @@
+#!/usr/bin/perl
+
+use v5.44;
+
+use List::Util qw(product);
+
+my %ids;
+while (<>) {
+    ++$ids{$_};
+}
+say product(
+    (
+        map  { $_->[0] }
+        sort { $b->[1] <=> $a->[1] }
+        map  { [ $_, $ids{$_} ] } keys %ids
+    )[ 0..2 ]
+);
