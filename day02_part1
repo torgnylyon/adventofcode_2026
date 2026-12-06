@@ -1,0 +1,16 @@
+#!/usr/bin/perl
+
+use v5.44;
+
+my $waypoints   = 'roygbv';
+my $color_count = length $waypoints;
+my $program     = <>;
+chomp $program;
+my $current  = 'r';
+my $distance = 0;
+for (split //, $program) {
+    $distance += (index($waypoints, $_) - index($waypoints, $current))
+            % $color_count || $color_count;
+    $current = $_;
+}
+say $distance;
