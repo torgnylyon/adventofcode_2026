@@ -1,0 +1,19 @@
+#!/usr/bin/perl
+
+use v5.44;
+
+my $waypoints   = 'roygbv';
+my $color_count = length $waypoints;
+my @program     = split //, <>;
+my @rearranged_program;
+for my $i (0, map { $_ * -1 } 1..($color_count - 1)) {
+    push @rearranged_program, grep { $_ eq substr $waypoints, $i, 1 } @program;
+}
+my $current  = 'r';
+my $distance = 0;
+for (@rearranged_program) {
+    $distance += (index($waypoints, $_) - index($waypoints, $current))
+            % $color_count || $color_count;
+    $current = $_;
+}
+say $distance;
