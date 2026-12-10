@@ -1,0 +1,27 @@
+#!/usr/bin/perl
+
+use v5.44;
+
+my @map;
+my $square_count = 0;
+my $height;
+while (<>) {
+    chomp;
+    push @map, [ split // ];
+    ++$height;
+}
+my $width = @{ $map[0] };
+for my $y (0..$#map) {
+    for my $x (0..$#{ $map[$y] }) {
+        if ($map[$y][$x] eq '#') {
+            for (my $i = 1; $y + $i < $height and $x + $i < $width; ++$i) {
+                if ($map[ $y + $i ][$x] eq '#'
+                        and $map[$y][ $x + $i ] eq '#'
+                        and $map[ $y + $i ][ $x + $i ] eq '#') {
+                    ++$square_count;
+                }
+            }
+        }
+    }
+}
+say "$square_count";
